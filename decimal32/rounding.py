@@ -45,8 +45,9 @@ def round_number (text, n, base = 10):
 if __name__ == "__main__":
     while True:
         text = input("\nInput a number in decimal or binary: ").strip()
-        if text.lower() == "q":
+        """if text.lower() == "q":
             break
+        """
         try:
             base = int(input("Base (10 or 2): "))
             if base not in (2, 10):
