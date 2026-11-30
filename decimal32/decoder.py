@@ -1,29 +1,14 @@
-from dataclasses import dataclass, field
-from typing import List, Union
+from typing import Union
 
 from .constants import (
     DECIMAL32_BITS,
     DECIMAL32_PRECISION,
     EXPONENT_BIAS,
 )
-from .models import Decimal32
+from .models import Decimal32, Decimal32Result
 
 BIAS = EXPONENT_BIAS
 PRECISION = DECIMAL32_PRECISION
-
-# result container 
-@dataclass
-class Decimal32Result:
-    kind: str                    # "finite" | "zero" | "inf" | "qnan" | "snan"
-    sign: int                    
-    coefficient: int = 0         
-    exponent: int = 0            
-    digits: str = ""             # 7-digit coefficient string
-    binary: str = ""             # 32-bit string, grouped  s | comb | expc | coef
-    hex: str = ""                
-    decimal: str = ""            
-    scientific: str = ""        
-    steps: List[str] = field(default_factory=list)  # for the UI / video
 
 
 # input normalising
