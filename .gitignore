@@ -47,3 +47,7 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# test zip files
+dectest.zip
+dectest0.zip
