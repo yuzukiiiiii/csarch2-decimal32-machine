@@ -1,4 +1,5 @@
-from parsing import rounding_parse_number
+from .parsing import rounding_parse_number
+
 
 def round_number (text, n, base = 10):
     """
