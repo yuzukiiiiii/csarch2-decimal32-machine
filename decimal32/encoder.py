@@ -27,9 +27,17 @@ def convert_decimal_to_single_precision(value: Decimal):
         coefficient_continuation = "00000000000000000000"
 
     elif value.is_zero():
-        combination = "00000"
-        exponent_continuation = "000000"
-        coefficient_continuation = "00000000000000000000"
+        exponent = value.as_tuple().exponent
+
+        if not -101 <= exponent <= 90:
+            raise ValueError("Exponent out of range for Decimal32 format")
+
+        significand = "0000000"
+        biased_exponent = exponent + EXPONENT_BIAS
+
+        combination = get_combination_field(biased_exponent, significand)
+        exponent_continuation = get_exponent_continuation(biased_exponent)
+        coefficient_continuation = "0" * 20
 
     else:
         decimal_tuple = value.as_tuple()
