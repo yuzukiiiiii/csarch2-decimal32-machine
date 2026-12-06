@@ -148,6 +148,10 @@ def round_result(sign: int,
             rounding_exponent
         ))
 
+
+        # exponent of the last kept digit, before rounding
+        position = exponent + drop
+
         # apply the selected rounding method
         rounded = Decimal(
             round_number(format(rounding_value, "f"), keep)[mode]
@@ -156,6 +160,13 @@ def round_result(sign: int,
         # extract the rounded coefficient and exponent
         coefficient = int("".join(map(str, rounded.as_tuple().digits)))
         exponent = rounded.as_tuple().exponent
+
+        
+        # a carry (9.89 -> 10) can shorten the coefficient and raise the exponent
+        # keep the exponent at the rounding position, the value stays the same
+        if exponent > position:
+            coefficient *= 10 ** (exponent - position)
+            exponent = position
 
         # record the GRS values and rounding result
         steps.append(
