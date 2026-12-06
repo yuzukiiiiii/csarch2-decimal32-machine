@@ -102,7 +102,7 @@ def _plain(sign: int, coefficient: int, exponent: int) -> str:
     """coefficient x 10^exponent written without an exponent."""
     digits = str(coefficient)
     if exponent >= 0:
-        out = digits + "0" * exponent
+        out = digits + "0" * exponent if coefficient else "0"
     else:
         n = -exponent
         digits = digits.rjust(n + 1, "0")
