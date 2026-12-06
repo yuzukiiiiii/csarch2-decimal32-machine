@@ -7,6 +7,10 @@ and division.
 
 https://csarch2-decimal32-machine.streamlit.app/
 
+## Demo Video
+
+https://youtu.be/I4t3Czv-csc
+
 ## Run the application
 
 ```powershell
