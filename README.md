@@ -3,6 +3,10 @@
 A Streamlit learning tool for IEEE 754 decimal32 conversion, rounding, subtraction,
 and division.
 
+## Live website deployment link
+
+https://csarch2-decimal32-machine.streamlit.app/
+
 ## Run the application
 
 ```powershell
